@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1015" />
+    <title>Pulse Circuit — Neon Racing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup" aria-label="Apex Circuit home">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <p class="brand-name">APEX <span>//</span> CIRCUIT</p>
+            <p class="brand-subtitle">Night shift racing league</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="live-chip"><span class="live-dot"></span> LIVE TRACK</div>
+          <button class="icon-button" id="headerRestart" type="button" aria-label="Restart race" title="Restart race">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 13.7-5.65L20 7.65M20 4v4h-4M20 13a8 8 0 0 1-13.7 5.65L4 16.35M4 20v-4h4" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="game-card" aria-label="Pulse Circuit game">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">EVENT 04 <span>•</span> URBAN LOOP</p>
+              <h1>Pulse Circuit</h1>
+            </div>
+            <div class="track-meta">
+              <span class="track-meta-label">TRACK TEMP</span>
+              <strong>18°<small>C</small></strong>
+              <span class="weather-icon" aria-hidden="true">☾</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="gameCanvas" aria-label="Top down neon car racing game"></canvas>
+
+            <div class="race-hud hud-top" aria-live="polite">
+              <div class="hud-cluster">
+                <div class="hud-stat">
+                  <span class="hud-label">LAP</span>
+                  <strong id="lapValue">01 <em>/ 03</em></strong>
+                </div>
+                <div class="hud-divider"></div>
+                <div class="hud-stat">
+                  <span class="hud-label">POSITION</span>
+                  <strong id="positionValue">01 <em>/ 06</em></strong>
+                </div>
+              </div>
+              <div class="hud-stat hud-timer">
+                <span class="hud-label">RACE TIME</span>
+                <strong id="timerValue">00:00.00</strong>
+              </div>
+            </div>
+
+            <div class="speed-readout">
+              <span class="hud-label">KM/H</span>
+              <strong id="speedValue">000</strong>
+              <span class="speed-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+
+            <div class="nitro-readout">
+              <div class="nitro-label-row">
+                <span><b class="nitro-bolt">↯</b> NITRO</span>
+                <strong id="nitroValue">100%</strong>
+              </div>
+              <div class="nitro-track"><span id="nitroFill"></span></div>
+              <p>SPACE TO BOOST</p>
+            </div>
+
+            <div class="corner-tag corner-top-left">PCS-04 <span>//</span> 02:17</div>
+            <div class="corner-tag corner-bottom-right">SECTOR <b id="sectorValue">01</b> / 04</div>
+
+            <div class="screen-overlay is-visible" id="screenOverlay">
+              <div class="overlay-content">
+                <span class="overlay-kicker" id="overlayKicker">QUALIFYING RUN <i></i></span>
+                <h2 id="overlayTitle">Pulse<br /><span>Circuit</span></h2>
+                <p id="overlayCopy">Three laps. One clean line.<br />Own the night.</p>
+                <div class="overlay-metrics" id="overlayMetrics">
+                  <div><b>03</b><span>LAPS</span></div>
+                  <div><b>06</b><span>DRIVERS</span></div>
+                  <div><b>4.8<span>KM</span></b><span>LOOP</span></div>
+                </div>
+                <div class="overlay-actions">
+                  <button class="primary-button" id="overlayPrimary" type="button">Start race <span>↗</span></button>
+                  <button class="text-button" id="overlaySecondary" type="button">How to drive</button>
+                </div>
+                <div class="control-hint" id="overlayHint">
+                  <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive</span>
+                  <span><kbd>SPACE</kbd> nitro</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="touch-controls" aria-label="Touch controls">
+              <div class="touch-steering">
+                <button class="touch-button" data-control="left" type="button" aria-label="Steer left">←</button>
+                <button class="touch-button" data-control="right" type="button" aria-label="Steer right">→</button>
+              </div>
+              <div class="touch-pedals">
+                <button class="touch-button touch-boost" data-control="boost" type="button" aria-label="Nitro boost">↯</button>
+                <button class="touch-button" data-control="brake" type="button" aria-label="Brake">↓</button>
+                <button class="touch-button touch-accelerate" data-control="accelerate" type="button" aria-label="Accelerate">↑</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="game-footer">
+            <div class="footer-controls"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span> steer &amp; throttle <span class="footer-separator">/</span> <span class="keycap wide">SPACE</span> nitro</div>
+            <button class="pause-button" id="pauseButton" type="button"><span class="pause-icon">Ⅱ</span> Pause <kbd>P</kbd></button>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="info-card telemetry-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">LIVE TELEMETRY</p>
+                <h2>Driver data</h2>
+              </div>
+              <span class="signal-icon" aria-label="Signal strong"><i></i><i></i><i></i></span>
+            </div>
+            <div class="gauge-wrap">
+              <div class="speed-gauge" id="speedGauge" style="--gauge: 0deg">
+                <div class="gauge-inner">
+                  <strong id="gaugeSpeed">000</strong>
+                  <span>KM/H</span>
+                </div>
+              </div>
+              <div class="gauge-scale"><span>0</span><span>120</span><span>240</span><span>360</span></div>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-item"><span>THROTTLE</span><strong id="throttleValue">0%</strong><i class="meter"><b id="throttleFill"></b></i></div>
+              <div class="telemetry-item"><span>GRIP</span><strong id="gripValue">100%</strong><i class="meter"><b id="gripFill"></b></i></div>
+              <div class="telemetry-item"><span>SECTOR</span><strong id="telemetrySector">01 / 04</strong></div>
+              <div class="telemetry-item"><span>BEST LAP</span><strong id="bestLapValue">—:—</strong></div>
+            </div>
+          </section>
+
+          <section class="info-card leaderboard-card">
+            <div class="card-heading compact-heading">
+              <div>
+                <p class="eyebrow">RACE CONTROL</p>
+                <h2>Leaderboard</h2>
+              </div>
+              <span class="round-badge">LAP <b id="leaderLap">01</b></span>
+            </div>
+            <div class="leaderboard" id="leaderboardRows"></div>
+          </section>
+
+          <section class="info-card track-card">
+            <div class="card-heading compact-heading">
+              <div>
+                <p class="eyebrow">CIRCUIT NOTES</p>
+                <h2>Night shift</h2>
+              </div>
+              <span class="route-number">04</span>
+            </div>
+            <div class="track-route">
+              <div class="route-map" aria-hidden="true">
+                <span class="route-line"></span><i class="route-dot start"></i><i class="route-dot end"></i><b>PCS</b>
+              </div>
+              <div class="route-details"><strong>Pulse City Loop</strong><span>4.8 km <b>•</b> 12 turns</span></div>
+            </div>
+            <div class="track-tip"><span>✦</span><p><b>Racing line tip</b> — brake before the amber gates, then use nitro on the exit.</p></div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="page-footer"><span>APEX CIRCUIT / PULSE CITY</span><span>BUILD 04.27 <b>•</b> ALL SYSTEMS NOMINAL</span></footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
